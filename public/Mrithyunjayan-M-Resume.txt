@@ -1,0 +1,72 @@
+Mrithyunjayan M
+GitHub: Jayan1463
+Location: Coimbatore, Tamil Nadu, India
+ORCID: 0009-0002-2060-9078
+
+Headline
+CSE Student | Open Source Contributor to Kubernetes | Full-Stack Developer | Cloud & DevOps Enthusiast
+
+About
+Computer Science Engineering student at Coimbatore Institute of Technology with strong interest in Full-Stack Development, Cloud Computing, DevOps, and Open Source Software. Experienced in building production-ready applications, automating workflows, and contributing to open-source projects.
+
+Education
+Bachelor of Engineering (B.E.) - Computer Science and Engineering
+Coimbatore Institute of Technology (CIT), Coimbatore
+Duration: 2024 - 2028
+
+Experience
+Freelance Full-Stack Developer
+2025 - Present | Remote, India
+- Developed custom web applications for clients.
+- Built responsive user interfaces.
+- Integrated cloud databases and authentication systems.
+- Managed deployment workflows.
+- Optimized application performance and scalability.
+- Implemented production-ready authentication systems.
+
+Open Source
+Kubernetes Official Website
+- Individual Contributor.
+- Participated in open-source development workflows.
+- Created pull requests and collaborated with maintainers.
+- Worked with Git-based contribution processes.
+
+Technical Skills
+Programming: TypeScript, JavaScript, Python, C++, C
+Frontend: React.js, Next.js, HTML5, CSS3, Tailwind CSS
+Backend: Node.js, Express.js, Firebase
+Databases: Firestore, MySQL
+Cloud & DevOps: GitHub Actions, CI/CD, Vercel, GitHub Pages, Docker (Learning), AWS (Learning)
+Tools: Git, GitHub, VS Code, Firebase Console, Postman
+
+Featured Projects
+NammaShop - Grocery E-Commerce Platform
+Production-ready grocery e-commerce platform for UK-based Indian grocery businesses.
+Technologies: Next.js, React, TypeScript, Firebase, Firestore, Tailwind CSS, Vercel
+
+Nexo Cloud
+Cloud infrastructure monitoring platform with resource monitoring, infrastructure metrics visualization, real-time analytics dashboard, and performance tracking.
+
+NetScope
+Network monitoring and analytics platform with network traffic visualization, performance monitoring, analytics dashboard, and real-time monitoring.
+
+Smart Campus Manager
+Campus management application for student management, academic management, administrative workflows, and data management.
+
+CI/CD Automation Projects
+Automation projects using GitHub Actions for automated deployment, continuous integration, build validation, and workflow automation.
+
+Certifications
+- Infosys Springboard: HTML5, CSS3, JavaScript
+- British Council: Aptis ESOL International Certificate
+- HP LIFE: Certified Entrepreneurship Instructor
+- HP LIFE: Accredited Business Communicator
+- HP LIFE: Certified Innovation Leader (CIL)
+- Indra Institute of Education: Back-end Developer Course
+
+Achievements
+- Open Source Contributor to Kubernetes
+- Freelance Full-Stack Developer
+- Built production-ready e-commerce applications
+- Completed multiple industry certifications
+- Developed cloud and DevOps-focused projects
