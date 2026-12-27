@@ -89,7 +89,7 @@ export default function App() {
       <Header/>
       <div className="intro panel">
         <a className="handle" href="https://github.com/Jayan1463" target="_blank" rel="noreferrer"><SiGithub/> Jayan1463</a>
-        <h1>Mrithyunjayan M<span>.</span></h1>
+        <h1>Mrithyunjayan M</h1>
         <p className="role">Full Stack Developer <span>·</span> Computer Science &amp; Engineering Student</p>
         <Actions/>
       </div>
