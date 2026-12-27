@@ -1,529 +1,158 @@
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { PerspectiveCamera, Scroll, ScrollControls, useScroll } from '@react-three/drei';
-import { Award, BriefcaseBusiness, ChevronDown, Code, Download, ExternalLink, Globe, Mail, MapPin, Phone } from 'lucide-react';
-import * as THREE from 'three';
-import { SkyWorld } from './components/SkyWorld';
+import { useState } from 'react'
+import { ArrowDown, ArrowUp, ArrowUpRight, Cloud, Download, Mail, MapPin, Menu, Mountain, Phone, X } from 'lucide-react'
+import Preview from './components/Preview'
+import Skill from './components/Skill'
+import Scenery from './components/Scenery'
 
-const MAX_DEPTH = 30;
-
-const skillGroups = [
-  {
-    title: 'Programming',
-    items: ['TypeScript', 'JavaScript', 'Python', 'C++', 'C']
-  },
-  {
-    title: 'Frontend',
-    items: ['React.js', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS']
-  },
-  {
-    title: 'Backend & Data',
-    items: ['Node.js', 'Express.js', 'Firebase', 'Firestore', 'MySQL']
-  },
-  {
-    title: 'Cloud & DevOps',
-    items: ['GitHub Actions', 'CI/CD', 'Vercel', 'GitHub Pages', 'Docker (Learning)', 'AWS (Learning)']
-  },
-  {
-    title: 'Tools',
-    items: ['Git', 'GitHub', 'VS Code', 'Firebase Console', 'Postman']
-  }
-];
-
+const certificate = 'https://drive.google.com/file/d/1GplNfYDCw_Go62RShNKZB8_LHrv6WZsx/view?usp=sharing'
+const skills = [
+  ['Programming Languages', 'Java, Python, JavaScript, TypeScript, SQL'],
+  ['Core Concepts', 'Data Structures, Algorithms, OOP, DBMS, Computer Networks'],
+  ['Frontend', 'React, Next.js, HTML, CSS, Tailwind CSS'],
+  ['Backend & APIs', 'Node.js, Express.js, REST APIs'],
+  ['Mobile Development', 'React Native, Expo'],
+  ['Databases', 'Firebase Firestore, PostgreSQL, Supabase'],
+  ['Cloud & DevOps', 'Vercel, Docker, GitHub Actions, CI/CD'],
+  ['Developer Tools', 'Git, GitHub'],
+]
 const projects = [
   {
-    title: 'NammaShop',
-    eyebrow: 'Grocery E-Commerce Platform',
-    description: 'Production-ready grocery e-commerce platform for UK-based Indian grocery businesses with admin control, authentication, order management, inventory, category hierarchy, promotional banners, and free-shipping campaigns.',
-    technologies: ['Next.js', 'React', 'TypeScript', 'Firebase', 'Firestore', 'Tailwind CSS', 'Vercel'],
-    preview: 'commerce',
-    links: [
-      { label: 'Visit Live Website', href: '#', pending: true },
-      { label: 'Case Study', href: '#', pending: true }
-    ]
+    name: 'TrailGuard',
+    id: 'trail' as const,
+    stack: 'React Native, Expo, TypeScript, A* Algorithm, Geospatial Data',
+    description: 'I built an off-trail routing engine that uses digital elevation models and least-cost A* pathfinding for wilderness navigation. It accounts for slope limits, terrain resistance and hazards, and estimates route confidence. Hikers can prioritize distance, elevation gain, steepness or traversal cost.',
+    links: [],
   },
   {
-    title: 'Nexo Cloud',
-    eyebrow: 'Cloud Infrastructure Monitoring',
-    description: 'Cloud infrastructure monitoring platform for resource monitoring, infrastructure metrics visualization, real-time analytics dashboards, and performance tracking.',
-    technologies: ['React', 'Cloud Monitoring Concepts', 'Dashboard Development'],
-    preview: 'cloud',
-    links: [
-      { label: 'Live Demo', href: '#', pending: true },
-      { label: 'GitHub', href: '#', pending: true }
-    ]
+    name: 'Nexo Cloud',
+    id: 'nexo' as const,
+    stack: 'React 19, TypeScript, Node.js, Express.js, Firebase, Recharts',
+    description: 'I built a real-time server observability platform that collects telemetry and monitors resource usage. Teams can explore logs, configure alert rules, manage incidents and send notifications. Interactive dashboards show activity across workspaces with role-based access.',
+    links: [['Live site', 'https://nexo-cloud-jayan1463.azurewebsites.net/']],
   },
   {
-    title: 'NetScope',
-    eyebrow: 'Network Monitoring & Analytics',
-    description: 'Network monitoring and analytics platform focused on traffic visualization, performance monitoring, analytics dashboards, and real-time network insight.',
-    technologies: ['Network Analytics', 'Real-Time Monitoring', 'Dashboard UI'],
-    preview: 'network',
-    links: [
-      { label: 'Live Demo', href: '#', pending: true },
-      { label: 'GitHub', href: '#', pending: true }
-    ]
+    name: 'Kealvi',
+    id: 'kealvi' as const,
+    stack: 'Next.js, React, TypeScript, Tailwind CSS, Supabase PostgreSQL',
+    description: 'I built a full-stack polling workspace where people can collaborate and vote in real time. Supabase and PostgreSQL store polls and responses. I designed the responsive interface with Next.js, TypeScript and Tailwind CSS.',
+    links: [['Live site', 'https://kealvi-beta.vercel.app/'], ['GitHub', 'https://github.com/Jayan1463/kealvi.git']],
   },
   {
-    title: 'Smart Campus Manager',
-    eyebrow: 'Campus Management Application',
-    description: 'Campus management application for educational institutions covering student management, academic management, administrative workflows, and structured data management.',
-    technologies: ['Web Application', 'Data Management', 'Admin Workflows'],
-    preview: 'campus',
-    links: [
-      { label: 'Live Demo', href: '#', pending: true },
-      { label: 'GitHub', href: '#', pending: true }
-    ]
+    name: 'CI/CD Automation',
+    id: 'pipeline' as const,
+    stack: 'GitHub Actions, Docker, DevOps',
+    description: 'I automated application builds and validation in GitHub Actions. Docker containers keep the build environment consistent so the same checks can run on every deployment.',
+    links: [['GitHub', 'https://github.com/Jayan1463/Git_Workflow_Project.git']],
   },
-  {
-    title: 'CI/CD Automation Projects',
-    eyebrow: 'GitHub Actions Automation',
-    description: 'Automation projects for continuous integration, build validation, automated deployment, and workflow automation.',
-    technologies: ['GitHub Actions', 'CI/CD', 'Git'],
-    preview: 'automation',
-    links: [
-      { label: 'Workflow Repo', href: '#', pending: true },
-      { label: 'GitHub', href: '#', pending: true }
-    ]
-  }
-];
+]
 
-const learningTopics = [
-  {
-    title: 'System Design',
-    detail: 'Scalable architecture, reliability, caching, and API design.'
-  },
-  {
-    title: 'Docker',
-    detail: 'Containerized development and deployment workflows.'
-  },
-  {
-    title: 'AWS',
-    detail: 'Cloud fundamentals, hosting, storage, monitoring, and deployment.'
-  },
-  {
-    title: 'Cloud Native',
-    detail: 'Kubernetes, CI/CD, observability, and resilient services.'
-  }
-];
-
-const certifications = [
-  'Infosys Springboard: HTML5, CSS3, JavaScript',
-  'British Council: Aptis ESOL International Certificate',
-  'HP LIFE: Certified Entrepreneurship Instructor',
-  'HP LIFE: Accredited Business Communicator',
-  'HP LIFE: Certified Innovation Leader (CIL)',
-  'Indra Institute of Education: Back-end Developer Course'
-];
-
-const achievements = [
-  'Open Source Contributor to Kubernetes',
-  'Freelance Full-Stack Developer',
-  'Built production-ready e-commerce applications',
-  'Completed multiple industry certifications',
-  'Developed cloud and DevOps-focused projects'
-];
-
-function seededRandom(seed: number) {
-  let value = seed;
-
-  return () => {
-    value += 0x6d2b79f5;
-    let t = value;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+function Link({href, children}: {href: string, children: string}) {
+  return <a href={href} target="_blank" rel="noreferrer">{children}<ArrowUpRight size={16}/></a>
 }
 
-function makeStarPositions(count: number, spreadX: number, spreadY: number, depth: number, seed: number) {
-  const random = seededRandom(seed);
-  const arr = new Float32Array(count * 3);
-
-  for (let i = 0; i < count; i++) {
-    arr[i * 3] = (random() - 0.5) * spreadX;
-    arr[i * 3 + 1] = (random() - 0.5) * spreadY;
-    arr[i * 3 + 2] = -random() * depth;
-  }
-
-  return arr;
+function Actions() {
+  return <div className="actions">
+    <a className="primary" href="/Mrithyunjayan-M-Resume.pdf" download><Download size={18}/>Download Resume</a>
+    <Link href="https://github.com/Jayan1463">GitHub</Link>
+    <Link href="https://www.linkedin.com/in/mrithyunjayanm">LinkedIn</Link>
+  </div>
 }
 
-function cameraDepthFromScroll(offset: number) {
-  const t = THREE.MathUtils.smoothstep(offset, 0, 1);
-  return -THREE.MathUtils.lerp(0, MAX_DEPTH, t);
-}
-
-function CameraRig() {
-  const scroll = useScroll();
-  const cameraGroup = useRef<THREE.Group>(null);
-  const cameraRef = useRef<THREE.PerspectiveCamera>(null);
-
-  useFrame((state, delta) => {
-    if (!cameraGroup.current) return;
-
-    const targetZ = cameraDepthFromScroll(scroll.offset);
-    const targetY = THREE.MathUtils.lerp(0, -1.25, THREE.MathUtils.smoothstep(scroll.offset, 0, 1));
-
-    cameraGroup.current.position.z = THREE.MathUtils.damp(cameraGroup.current.position.z, targetZ, 5.2, delta);
-    cameraGroup.current.position.y = THREE.MathUtils.damp(cameraGroup.current.position.y, targetY, 4.8, delta);
-
-    if (cameraRef.current) {
-      cameraRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.35) * 0.08;
-    }
-  });
-
-  return (
-    <group ref={cameraGroup}>
-      <PerspectiveCamera ref={cameraRef} makeDefault position={[0, 0, 5]} fov={56} near={0.1} far={1000} />
-    </group>
-  );
-}
-
-function WarpStars() {
-  const scroll = useScroll();
-  const coreRef = useRef<THREE.Points>(null);
-  const denseRef = useRef<THREE.Points>(null);
-
-  const corePositions = useMemo(() => {
-    return makeStarPositions(1800, 120, 80, 220, 1463);
-  }, []);
-
-  const densePositions = useMemo(() => {
-    return makeStarPositions(3200, 140, 90, 260, 2028);
-  }, []);
-
-  useFrame((_state, delta) => {
-    const speed = 20 + scroll.offset * 50;
-
-    const moveStars = (points: THREE.Points | null, spreadX: number, spreadY: number, depth: number) => {
-      if (!points) return;
-      const pos = points.geometry.attributes.position.array as Float32Array;
-      for (let i = 0; i < pos.length; i += 3) {
-        pos[i + 2] += speed * delta;
-        if (pos[i + 2] > 8) {
-          pos[i] = (Math.random() - 0.5) * spreadX;
-          pos[i + 1] = (Math.random() - 0.5) * spreadY;
-          pos[i + 2] = -depth - Math.random() * depth;
-        }
-      }
-      points.geometry.attributes.position.needsUpdate = true;
-    };
-
-    moveStars(coreRef.current, 120, 80, 220);
-    moveStars(denseRef.current, 140, 90, 260);
-
-    if (denseRef.current) {
-      const denseMat = denseRef.current.material as THREE.PointsMaterial;
-      denseMat.opacity = THREE.MathUtils.lerp(0.08, 0.58, THREE.MathUtils.smoothstep(scroll.offset, 0.72, 1));
-    }
-  });
-
-  return (
-    <>
-      <points ref={coreRef}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[corePositions, 3]} />
-        </bufferGeometry>
-        <pointsMaterial color="#d7e7ff" size={0.16} sizeAttenuation transparent opacity={0.62} depthWrite={false} />
-      </points>
-
-      <points ref={denseRef}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[densePositions, 3]} />
-        </bufferGeometry>
-        <pointsMaterial color="#9cc4ff" size={0.12} sizeAttenuation transparent opacity={0.12} depthWrite={false} />
-      </points>
-    </>
-  );
-}
-
-function Scene() {
-  const scroll = useScroll();
-  const scrollRef = useRef(0);
-
-  useFrame(() => {
-    scrollRef.current = scroll.offset;
-  });
-
-  return (
-    <>
-      <CameraRig />
-      <SkyWorld scrollRef={scrollRef} />
-      <WarpStars />
-    </>
-  );
-}
-
-function HtmlSections() {
-  const stackRef = useRef<HTMLDivElement>(null);
-  const scroll = useScroll();
-
-  useFrame(() => {
-    if (!stackRef.current) return;
-    stackRef.current.style.setProperty('--scroll-progress', scroll.offset.toFixed(4));
-  });
-
-  return (
-    <div ref={stackRef} className="section-stack">
-      <section className="hero-section active-layer">
-        <div className="glass-panel hero-panel" style={{ pointerEvents: 'auto' }}>
-          <span className="pill-badge">GitHub: Jayan1463</span>
-          <h1 className="hero-title">Mrithyunjayan M</h1>
-          <p className="hero-subtitle">CSE Student | Open Source Contributor to Kubernetes | Full-Stack Developer | Cloud & DevOps Enthusiast</p>
-          <div className="hero-actions">
-            <a href="https://github.com/Jayan1463" target="_blank" rel="noreferrer" className="btn-primary btn-cta">
-              <Code size={18} /> GitHub
-            </a>
-            <a href="/Mrithyunjayan-M-Resume.txt" download className="btn-primary" style={{ background: 'transparent' }}>
-              <Download size={18} /> Download Resume
-            </a>
-            <a href="https://orcid.org/0009-0002-2060-9078" target="_blank" rel="noreferrer" className="btn-primary" style={{ background: 'transparent' }}>
-              <ExternalLink size={18} /> ORCID
-            </a>
-          </div>
-        </div>
-        <div className="scroll-indicator">
-          <span style={{ fontSize: '0.8rem', letterSpacing: '2px', textTransform: 'uppercase' }}>Scroll down to explore</span>
-          <ChevronDown size={24} color="#5865f2" />
-        </div>
-      </section>
-
-      <section className="project-section active-layer centered-section">
-        <div className="glass-panel project-card single-card">
-          <span className="pill-badge">About Me</span>
-          <h2 className="project-title">Full-stack builder moving toward cloud and DevOps engineering.</h2>
-          <p className="project-desc">I am a Computer Science Engineering student at Coimbatore Institute of Technology with a strong interest in Full-Stack Development, Cloud Computing, DevOps, and Open Source Software. I enjoy building production-ready applications, automating workflows, and contributing to large-scale open-source projects.</p>
-          <p className="project-desc">I have experience developing real-world web applications with React, Next.js, Firebase, Node.js, and TypeScript. Alongside development, I am actively learning System Design, Docker, AWS, and cloud-native technologies.</p>
-          <div className="quick-facts">
-            <span><MapPin size={16} /> Coimbatore, Tamil Nadu, India</span>
-            <span><BriefcaseBusiness size={16} /> Freelance Full-Stack Developer</span>
-            <span><Award size={16} /> Kubernetes Website Contributor</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="project-section active-layer centered-section">
-        <div className="section-content-wrap split-grid">
-          <div className="glass-panel project-card">
-            <span className="pill-badge">Education</span>
-            <h2 className="project-title">B.E. Computer Science and Engineering</h2>
-            <p className="project-desc">Coimbatore Institute of Technology (CIT), Coimbatore</p>
-            <div className="meta-line">2024 - 2028</div>
-          </div>
-          <div className="glass-panel project-card">
-            <span className="pill-badge">Experience</span>
-            <h2 className="project-title">Freelance Full-Stack Developer</h2>
-            <p className="project-desc">2025 - Present | Remote, India</p>
-            <ul className="clean-list">
-              <li>Developed custom web applications for clients.</li>
-              <li>Built responsive user interfaces and production-ready authentication systems.</li>
-              <li>Integrated cloud databases and managed deployment workflows.</li>
-              <li>Optimized application performance, scalability, and release quality.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="project-section active-layer centered-section">
-        <div className="section-content-wrap">
-          <div className="glass-panel project-card single-card">
-            <span className="pill-badge">Open Source</span>
-            <h2 className="project-title">Kubernetes Official Website Contributor</h2>
-            <p className="project-desc">Individual contributor participating in open-source development workflows, creating pull requests, collaborating with maintainers, and working with Git-based contribution processes.</p>
-            <div className="inline-actions">
-              <a href="https://github.com/Jayan1463" target="_blank" rel="noreferrer" className="btn-primary" style={{ background: 'transparent' }}>
-                <Code size={18} /> GitHub Profile
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="project-section active-layer centered-section skills-section">
-        <div className="section-content-wrap">
-          <div className="glass-panel project-card projects-intro-card">
-            <span className="pill-badge">Technical Skills</span>
-            <h2 className="project-title">Tools I use to build and ship.</h2>
-          </div>
-          <div className="skills-grid">
-            {skillGroups.map((group) => (
-              <div className="glass-panel skill-card" key={group.title}>
-                <h3>{group.title}</h3>
-                <div className="tag-list">
-                  {group.items.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="project-section active-layer centered-section">
-        <div className="section-content-wrap">
-          <div className="glass-panel project-card projects-intro-card">
-            <span className="pill-badge">Currently Learning</span>
-            <h2 className="project-title">Sharpening the cloud engineering path.</h2>
-            <p className="project-desc" style={{ marginBottom: 0 }}>Focused learning areas that support full-stack delivery, infrastructure thinking, and cloud-native engineering.</p>
-          </div>
-          <div className="learning-grid">
-            {learningTopics.map((topic) => (
-              <div className="glass-panel learning-card" key={topic.title}>
-                <span className="learning-orbit" />
-                <h3>{topic.title}</h3>
-                <p>{topic.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="project-section projects-section active-layer centered-section">
-        <div className="section-content-wrap">
-          <div className="glass-panel project-card projects-intro-card">
-            <span className="pill-badge">Featured Projects</span>
-            <h2 className="project-title">Production apps, monitoring systems, and automation work.</h2>
-            <p className="project-desc" style={{ marginBottom: 0 }}>A focused project set across full-stack products, infrastructure dashboards, campus systems, and CI/CD workflows.</p>
-          </div>
-          <div className="projects-grid floating-projects">
-            {projects.map((project, index) => (
-              <div className="glass-panel project-card float-card" style={{ animationDelay: `${index * 0.18}s` }} key={project.title}>
-                <div className={`project-preview project-preview-${project.preview}`}>
-                  <i />
-                  <i />
-                  <i />
-                </div>
-                <span className="project-eyebrow">{project.eyebrow}</span>
-                <h3 className="project-title small-title">{project.title}</h3>
-                <p className="project-desc" style={{ marginBottom: 0 }}>{project.description}</p>
-                <div className="tag-list compact-tags">
-                  {project.technologies.map((item) => (
-                    <span key={item}>{item}</span>
-                  ))}
-                </div>
-                <div className="project-actions">
-                  {project.links.map((link) => (
-                    <a
-                      href={link.href}
-                      target={link.pending ? undefined : '_blank'}
-                      rel={link.pending ? undefined : 'noreferrer'}
-                      className={`project-link ${link.pending ? 'pending-link' : ''}`}
-                      onClick={(event) => {
-                        if (link.pending) event.preventDefault();
-                      }}
-                      key={`${project.title}-${link.label}`}
-                    >
-                      {link.label}
-                      {link.pending ? <span>Coming soon</span> : <ExternalLink size={14} />}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="project-section active-layer centered-section">
-        <div className="section-content-wrap split-grid">
-          <div className="glass-panel project-card">
-            <span className="pill-badge">Certifications</span>
-            <h2 className="project-title">Learning through industry programs.</h2>
-            <ul className="clean-list">
-              {certifications.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="glass-panel project-card">
-            <span className="pill-badge">Achievements</span>
-            <h2 className="project-title">Milestones so far.</h2>
-            <ul className="clean-list">
-              {achievements.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="project-section active-layer centered-section contact-section">
-        <div className="section-content-wrap contact-wrap">
-          <div className="glass-panel project-card contact-card">
-            <span className="pill-badge">Reach Out</span>
-            <h2 className="project-title">Let’s Connect</h2>
-            <p className="project-desc">Let’s build scalable cloud systems together.</p>
-
-            <div className="contact-actions">
-              <a href="mailto:mrithyunjayan1463@gmail.com" className="btn-primary" style={{ background: 'transparent', justifyContent: 'center' }}>
-                <Mail size={18} /> mrithyunjayan1463@gmail.com
-              </a>
-              <a href="tel:9865177966" className="btn-primary" style={{ background: 'transparent', justifyContent: 'center' }}>
-                <Phone size={18} /> 9865177966
-              </a>
-              <a href="/Mrithyunjayan-M-Resume.txt" download className="btn-primary btn-cta" style={{ justifyContent: 'center' }}>
-                <Download size={18} /> Download Resume
-              </a>
-              <a href="https://orcid.org/0009-0002-2060-9078" target="_blank" rel="noreferrer" className="btn-primary" style={{ background: 'transparent', justifyContent: 'center' }}>
-                <ExternalLink size={18} /> ORCID: 0009-0002-2060-9078
-              </a>
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '1rem' }}>
-                <a href="https://github.com/Jayan1463" target="_blank" rel="noreferrer" className="btn-primary" style={{ padding: '12px', borderRadius: '50%' }}>
-                  <Code size={24} />
-                </a>
-                <a href="https://www.linkedin.com/in/mrithyunjayanm" target="_blank" rel="noreferrer" className="btn-primary" style={{ padding: '12px', borderRadius: '50%' }}>
-                  <Globe size={24} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+function Header() {
+  const [open, setOpen] = useState(false)
+  return <header onKeyDown={e => {if (e.key === 'Escape') setOpen(false)}}>
+    <a href="#home" aria-label="Mrithyunjayan M home" onClick={() => setOpen(false)}><img width="46" height="42" src="/favicon.svg" alt=""/></a>
+    <button className="menu" aria-expanded={open} aria-controls="nav" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+    <nav id="nav" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
+      {['Experience', 'Projects', 'Skills', 'Education'].map(item => <a key={item} href={'#'+item.toLowerCase()}>{item}</a>)}
+      <a href="#contact" className="contact">Contact <ArrowDown size={16}/></a>
+    </nav>
+  </header>
 }
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoaded(true);
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <>
-      <div
-        className="loader-container"
-        style={{
-          opacity: loaded ? 0 : 1,
-          pointerEvents: loaded ? 'none' : 'all'
-        }}
-      >
-        <h2 style={{ fontSize: '2rem', letterSpacing: '4px', textTransform: 'uppercase', color: '#fff', background: 'linear-gradient(90deg, #5865f2, #00ccff)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-          Initializing Cloud Environment
-        </h2>
-        <div className="loader-bar">
-          <div className="loader-progress" style={{ width: loaded ? '100%' : '50%' }}></div>
+  const [clouds, setClouds] = useState(() => {
+    try { return localStorage.getItem('portfolio-scene') !== 'orbit' }
+    catch { return true }
+  })
+  function changeScene(showClouds: boolean) {
+    setClouds(showClouds)
+    try { localStorage.setItem('portfolio-scene', showClouds ? 'clouds' : 'orbit') }
+    catch { /* Storage may be disabled in a private window. */ }
+  }
+  return <div className={clouds ? 'portfolio clouds' : 'portfolio orbit'}>
+    <Scenery clouds={clouds}/>
+    <div id="home">
+      <Header/>
+      <div className="intro">
+        <h1>Mrithyunjayan M<span>.</span></h1>
+        <p className="role">Full Stack Developer</p>
+        <p>I study Computer Science and Engineering at Coimbatore Institute of Technology. I build web and mobile apps, from grocery checkout systems to off-trail navigation.</p>
+        <Actions/>
+      </div>
+      <div className="controls">
+        <a href="#experience"><ArrowDown size={18}/>Scroll to explore</a>
+        <div className="scenes" role="group" aria-label="Landscape">
+          <button aria-pressed={clouds} onClick={() => changeScene(true)}><Cloud/>Clouds</button>
+          <button aria-pressed={!clouds} onClick={() => changeScene(false)}><Mountain/>Orbit</button>
         </div>
       </div>
+    </div>
+    <main>
+      <section id="experience">
+        <h2>Experience</h2>
+        <article>
+          <div><h3>NammaShop UK</h3><small>Production project</small><Link href="https://www.nammashop.co.uk/">Live website</Link></div>
+          <div><h4>Full Stack Developer</h4>
+            <p>I developed and maintained a grocery e-commerce platform for UK customers using Next.js, TypeScript, Firebase/Firestore and Vercel.</p>
+            <ul>
+              <li>Integrated Stripe and PayPal, handled payment webhooks and sent transactional emails through Resend.</li>
+              <li>Built customer authentication, role-based admin access, inventory management, checkout and order fulfillment.</li>
+              <li>Diagnosed and fixed production issues with payments, order synchronization and customer-facing features.</li>
+            </ul>
+          </div>
+        </article>
+        <article>
+          <div><h3>Zidio Development</h3><small>May 2026 – June 2026 · Remote</small><Link href={certificate}>Certificate</Link></div>
+          <div><h4>Data Science &amp; Analytics Intern</h4><p>I completed a one-month internship focused on data science and analytics.</p></div>
+        </article>
+      </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        {projects.map(project => <article key={project.name}>
+          <Preview id={project.id} name={project.name}/>
+          <div className="story"><h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <ul className="stack">{project.stack.split(', ').map(item => <li key={item}>{item}</li>)}</ul>
+            {project.links.length === 0 && <small>In development</small>}
+            {project.links.map(([label, url]) => <Link key={url} href={url}>{label}</Link>)}
+          </div>
 
-      <div className="canvas-container">
-        <Canvas>
-          <Suspense fallback={null}>
-            <ScrollControls pages={12} damping={0.14} distance={1.06}>
-              <Scene />
-              <Scroll html style={{ width: '100vw', height: '100vh' }}>
-                <HtmlSections />
-              </Scroll>
-            </ScrollControls>
-          </Suspense>
-        </Canvas>
-      </div>
-    </>
-  );
+        </article>)}
+      </section>
+      <section id="skills">
+        <h2>Technical skills</h2>
+        <dl>{skills.map(([group, items]) => <div key={group}><dt>{group}</dt><dd>{items.split(', ').map(item => <Skill key={item} name={item}/>)}</dd></div>)}</dl>
+      </section>
+      <div className="credentials"><section id="education">
+        <h2>Education</h2>
+        <article><small>2024 – 2028</small><div><h4>B.E. in Computer Science and Engineering</h4><p>Coimbatore Institute of Technology, Coimbatore, India</p></div></article>
+        <article><small>2024</small><div><h4>Class XII (HSC)</h4><p>G. Ramaswamy Naidu Matric. Hr. Sec. School</p></div></article>
+      </section>
+      <section id="certifications">
+        <h2>Certifications</h2>
+        <article><small>2026</small><div><h4>Data Science &amp; Analytics</h4>Zidio Development</div></article>
+        <article><small>2025</small><div><h4>Data Structures and Algorithms using Java</h4>Infosys Springboard</div></article>
+        <article><small>2025</small><div><h4>Aptis ESOL International Certificate – B2 (CEFR)</h4>British Council</div></article>
+      </section>
+      </div><footer id="contact">
+        <a className="top" href="#home" aria-label="Back to top"><ArrowUp/></a>
+        <h2>Let’s connect</h2>
+        <p><MapPin/> Coimbatore, India</p>
+        <a href="mailto:mrithyunjayan1463@gmail.com"><Mail/>mrithyunjayan1463@gmail.com</a>
+        <a href="tel:+919865177966"><Phone/>+91 9865177966</a>
+        <Actions/>
+      </footer>
+    </main>
+  </div>
 }

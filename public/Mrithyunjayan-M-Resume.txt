@@ -1,72 +1,66 @@
-Mrithyunjayan M
-GitHub: Jayan1463
-Location: Coimbatore, Tamil Nadu, India
-ORCID: 0009-0002-2060-9078
-
-Headline
-CSE Student | Open Source Contributor to Kubernetes | Full-Stack Developer | Cloud & DevOps Enthusiast
-
-About
-Computer Science Engineering student at Coimbatore Institute of Technology with strong interest in Full-Stack Development, Cloud Computing, DevOps, and Open Source Software. Experienced in building production-ready applications, automating workflows, and contributing to open-source projects.
+  Mrithyunjayan M
+  +91 9865177966 | Coimbatore, India | mrithyunjayan1463@gmail.com | LinkedIn | GitHub
 
 Education
-Bachelor of Engineering (B.E.) - Computer Science and Engineering
-Coimbatore Institute of Technology (CIT), Coimbatore
-Duration: 2024 - 2028
+ Coimbatore Institute of Technology  Coimbatore, India
+ B.E. in Computer Science and Engineering  2024 – 2028
+ G. Ramaswamy Naidu Matric. Hr. Sec. School
+ Class XII (HSC)  2024
+Technical Skills
+ Programming Languages: Java, Python, JavaScript, TypeScript, SQL
+ Core Concepts: Data Structures, Algorithms, OOP, DBMS, Computer Networks
+ Frontend: React, Next.js, HTML, CSS, Tailwind CSS
+ Backend & APIs: Node.js, Express.js, REST APIs
+ Mobile Development: React Native, Expo
+ Databases: Firebase Firestore, PostgreSQL, Supabase
+ Cloud & DevOps: Vercel, Docker, GitHub Actions, CI/CD
+ Developer Tools: Git, GitHub
 
 Experience
-Freelance Full-Stack Developer
-2025 - Present | Remote, India
-- Developed custom web applications for clients.
-- Built responsive user interfaces.
-- Integrated cloud databases and authentication systems.
-- Managed deployment workflows.
-- Optimized application performance and scalability.
-- Implemented production-ready authentication systems.
+ Full Stack Developer  Live Website
+ NammaShop UK – Production Project
+ •  Developed and maintained a production grocery e-commerce platform serving UK customers using Next.js,
+  TypeScript, Firebase/Firestore and Vercel.
+  •  Integrated Stripe and PayPal payment workflows, webhook handling and transactional email notifications using
+  Resend.
+  •  Implemented customer authentication, role-based administrative access, inventory management, checkout and
+  order fulfillment workflows.
+  •  Diagnosed and resolved production issues involving payment processing, order synchronization and
+  customer-facing application functionality.
+ Data Science & Analytics Intern  May 2026 – June 2026
+ Zidio Development – Remote  Certificate
+ •  Completed a one-month internship focused on Data Science and Analytics.
 
-Open Source
-Kubernetes Official Website
-- Individual Contributor.
-- Participated in open-source development workflows.
-- Created pull requests and collaborated with maintainers.
-- Worked with Git-based contribution processes.
-
-Technical Skills
-Programming: TypeScript, JavaScript, Python, C++, C
-Frontend: React.js, Next.js, HTML5, CSS3, Tailwind CSS
-Backend: Node.js, Express.js, Firebase
-Databases: Firestore, MySQL
-Cloud & DevOps: GitHub Actions, CI/CD, Vercel, GitHub Pages, Docker (Learning), AWS (Learning)
-Tools: Git, GitHub, VS Code, Firebase Console, Postman
-
-Featured Projects
-NammaShop - Grocery E-Commerce Platform
-Production-ready grocery e-commerce platform for UK-based Indian grocery businesses.
-Technologies: Next.js, React, TypeScript, Firebase, Firestore, Tailwind CSS, Vercel
-
-Nexo Cloud
-Cloud infrastructure monitoring platform with resource monitoring, infrastructure metrics visualization, real-time analytics dashboard, and performance tracking.
-
-NetScope
-Network monitoring and analytics platform with network traffic visualization, performance monitoring, analytics dashboard, and real-time monitoring.
-
-Smart Campus Manager
-Campus management application for student management, academic management, administrative workflows, and data management.
-
-CI/CD Automation Projects
-Automation projects using GitHub Actions for automated deployment, continuous integration, build validation, and workflow automation.
+Projects
+ TrailGuard | React Native, Expo, TypeScript, A* Algorithm, Geospatial Data  In Development
+ •  Developed an off-trail routing engine using digital elevation models and least-cost A* pathfinding for wilderness
+  navigation.
+  •  Implemented slope constraints, terrain resistance, hazard assessment and route confidence mechanisms.
+  •  Designed configurable routing objectives for distance, elevation gain, steepness and traversal cost.
+ Nexo Cloud | React 19, TypeScript, Node.js, Express.js, Firebase, Recharts  Live
+ •  Developed a real-time server observability platform supporting telemetry collection and resource monitoring.
+  •  Implemented log exploration, configurable alert rules, incident management and notification workflows.
+  •  Integrated workspace management, role-based access control and interactive monitoring dashboards.
+ Kealvi | Next.js, React, TypeScript, Tailwind CSS, Supabase PostgreSQL  Live | GitHub
+ •  Developed a full-stack polling workspace supporting real-time collaboration and user interaction.
+  •  Integrated Supabase and PostgreSQL for persistent application data and polling workflows.
+  •  Designed responsive user interfaces using Next.js, TypeScript and Tailwind CSS.
+ CI/CD Automation | GitHub Actions, Docker, DevOps  GitHub
+ •  Developed automated CI/CD workflows using GitHub Actions for application validation.
+  •  Implemented Docker-based containerized builds to support consistent application environments.
+  •  Automated build and validation stages to support repeatable deployment workflows.
 
 Certifications
-- Infosys Springboard: HTML5, CSS3, JavaScript
-- British Council: Aptis ESOL International Certificate
-- HP LIFE: Certified Entrepreneurship Instructor
-- HP LIFE: Accredited Business Communicator
-- HP LIFE: Certified Innovation Leader (CIL)
-- Indra Institute of Education: Back-end Developer Course
+• Data Science & Analytics – Zidio Development (2026)
+• Data Structures and Algorithms using Java – Infosys Springboard (2025)
+• Aptis ESOL International Certificate – B2 (CEFR), British Council (2025)
 
-Achievements
-- Open Source Contributor to Kubernetes
-- Freelance Full-Stack Developer
-- Built production-ready e-commerce applications
-- Completed multiple industry certifications
-- Developed cloud and DevOps-focused projects
+Links
+https://www.linkedin.com/in/mrithyunjayanm
+https://github.com/Jayan1463
+https://www.nammashop.co.uk/
+https://drive.google.com/file/d/1GplNfYDCw_Go62RShNKZB8_LHrv6WZsx/view?usp=sharing
+https://nexo-cloud-jayan1463.azurewebsites.net/
+https://kealvi-beta.vercel.app/
+https://github.com/Jayan1463/kealvi.git
+https://github.com/Jayan1463/Git_Workflow_Project.git
