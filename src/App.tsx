@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpRight, Cloud, Download, Mail, MapPin, Menu, Mountain, Phone, X } from 'lucide-react'
+import { SiGithub } from 'react-icons/si'
 import Preview from './components/Preview'
 import Skill from './components/Skill'
+import { useScrollPace } from './useScrollPace'
 import Scenery from './components/Scenery'
 
 const certificate = 'https://drive.google.com/file/d/1GplNfYDCw_Go62RShNKZB8_LHrv6WZsx/view?usp=sharing'
@@ -64,13 +66,14 @@ function Header() {
     <a href="#home" aria-label="Mrithyunjayan M home" onClick={() => setOpen(false)}><img width="46" height="42" src="/favicon.svg" alt=""/></a>
     <button className="menu" aria-expanded={open} aria-controls="nav" aria-label="Menu" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
     <nav id="nav" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
-      {['Experience', 'Projects', 'Skills', 'Education'].map(item => <a key={item} href={'#'+item.toLowerCase()}>{item}</a>)}
+      {['About', 'Experience', 'Projects', 'Skills', 'Education'].map(item => <a key={item} href={'#'+item.toLowerCase()}>{item}</a>)}
       <a href="#contact" className="contact">Contact <ArrowDown size={16}/></a>
     </nav>
   </header>
 }
 
 export default function App() {
+  useScrollPace()
   const [clouds, setClouds] = useState(() => {
     try { return localStorage.getItem('portfolio-scene') !== 'orbit' }
     catch { return true }
@@ -84,14 +87,14 @@ export default function App() {
     <Scenery clouds={clouds}/>
     <div id="home">
       <Header/>
-      <div className="intro">
+      <div className="intro panel">
+        <a className="handle" href="https://github.com/Jayan1463" target="_blank" rel="noreferrer"><SiGithub/> Jayan1463</a>
         <h1>Mrithyunjayan M<span>.</span></h1>
-        <p className="role">Full Stack Developer</p>
-        <p>I study Computer Science and Engineering at Coimbatore Institute of Technology. I build web and mobile apps, from grocery checkout systems to off-trail navigation.</p>
+        <p className="role">Full Stack Developer <span>·</span> Computer Science &amp; Engineering Student</p>
         <Actions/>
       </div>
       <div className="controls">
-        <a href="#experience"><ArrowDown size={18}/>Scroll to explore</a>
+        <a href="#about"><ArrowDown size={18}/>Scroll to explore</a>
         <div className="scenes" role="group" aria-label="Landscape">
           <button aria-pressed={clouds} onClick={() => changeScene(true)}><Cloud/>Clouds</button>
           <button aria-pressed={!clouds} onClick={() => changeScene(false)}><Mountain/>Orbit</button>
@@ -99,7 +102,13 @@ export default function App() {
       </div>
     </div>
     <main>
-      <section id="experience">
+      <section id="about" className="panel">
+        <h2>About me</h2>
+        <p>I’m Mrithyunjayan, a full stack developer based in Coimbatore, India. I’m studying Computer Science and Engineering at Coimbatore Institute of Technology.</p>
+        <p>At NammaShop UK, I worked on what happens between a customer paying for groceries and the store fulfilling their order. I’m also building TrailGuard to help hikers weigh distance, steepness and terrain when there’s no marked trail.</p>
+        <a href="#projects">Explore my projects <ArrowDown size={17}/></a>
+      </section>
+      <section id="experience" className="panel">
         <h2>Experience</h2>
         <article>
           <div><h3>NammaShop UK</h3><small>Production project</small><Link href="https://www.nammashop.co.uk/">Live website</Link></div>
@@ -118,8 +127,9 @@ export default function App() {
         </article>
       </section>
       <section id="projects">
-        <h2>Projects</h2>
-        {projects.map(project => <article key={project.name}>
+        <h2 className="panel">Featured projects</h2>
+        <div className="work-grid">
+        {projects.map(project => <article key={project.name} className="panel">
           <Preview id={project.id} name={project.name}/>
           <div className="story"><h3>{project.name}</h3>
             <p>{project.description}</p>
@@ -129,23 +139,24 @@ export default function App() {
           </div>
 
         </article>)}
+        </div>
       </section>
-      <section id="skills">
+      <section id="skills" className="panel">
         <h2>Technical skills</h2>
         <dl>{skills.map(([group, items]) => <div key={group}><dt>{group}</dt><dd>{items.split(', ').map(item => <Skill key={item} name={item}/>)}</dd></div>)}</dl>
       </section>
-      <div className="credentials"><section id="education">
+      <div className="credentials"><section id="education" className="panel">
         <h2>Education</h2>
         <article><small>2024 – 2028</small><div><h4>B.E. in Computer Science and Engineering</h4><p>Coimbatore Institute of Technology, Coimbatore, India</p></div></article>
         <article><small>2024</small><div><h4>Class XII (HSC)</h4><p>G. Ramaswamy Naidu Matric. Hr. Sec. School</p></div></article>
       </section>
-      <section id="certifications">
+      <section id="certifications" className="panel">
         <h2>Certifications</h2>
         <article><small>2026</small><div><h4>Data Science &amp; Analytics</h4>Zidio Development</div></article>
         <article><small>2025</small><div><h4>Data Structures and Algorithms using Java</h4>Infosys Springboard</div></article>
         <article><small>2025</small><div><h4>Aptis ESOL International Certificate – B2 (CEFR)</h4>British Council</div></article>
       </section>
-      </div><footer id="contact">
+      </div><footer id="contact" className="panel">
         <a className="top" href="#home" aria-label="Back to top"><ArrowUp/></a>
         <h2>Let’s connect</h2>
         <p><MapPin/> Coimbatore, India</p>
