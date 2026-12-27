@@ -126,7 +126,7 @@ h2 {font-weight:610}
 .trail .open-preview img:first-child {transform:translate(-5%,6%) rotate(-8deg)}
 .trail .open-preview img:nth-child(2) {transform:translate(5%,-4%) rotate(6deg)}
 .kealvi .open-preview {background:linear-gradient(125deg,#8c87d2,#3d3668)}
-.kealvi .open-preview img {transform:translateY(11%)}
+.kealvi .open-preview img {width:auto;height:88%;max-width:88%;object-fit:contain;object-position:center;transform:none}
 .pipeline .open-preview {background:linear-gradient(145deg,#24708e,#132c46)}
 dialog {width:min(1160px,96vw);height:94dvh;padding:0;color:white;background:#0a192c;border:1px solid var(--line);border-radius:16px}
 dialog[open] {display:grid;grid-template-rows:auto 1fr auto}
